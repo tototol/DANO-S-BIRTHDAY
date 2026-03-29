@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyeux Anniversaire Dano 🎿</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --snow: #f0f8ff;
+    --sky: #0a1628;
+    --blue: #1e3a6e;
+    --ice: #5bc8f5;
+    --gold: #ffd700;
+    --orange: #ff6b35;
+    --pink: #ff4d9e;
+    --green: #00e676;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--sky);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E⛷️%3C/text%3E%3C/svg%3E") 16 16, auto;
+  }
+
+  /* ======= SNOWFLAKES ======= */
+  .snowflakes { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+  .snowflake {
+    position: absolute;
+    top: -20px;
+    color: rgba(255,255,255,0.7);
+    font-size: 1.2em;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ======= NAV ======= */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10, 22, 40, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--ice);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 30px;
+  }
+  .nav-logo {
+    font-family: 'Bangers', cursive;
+    font-size: 1.8em;
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, var(--ice), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 8px; }
+  .nav-btn {
+    background: none; border: 2px solid var(--ice);
+    color: var(--white); padding: 6px 16px;
+    border-radius: 20px; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.85em;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--ice); color: var(--sky);
+  }
+
+  /* ======= PAGES ======= */
+  .page { display: none; min-height: 100vh; padding-top: 70px; position: relative; z-index: 1; }
+  .page.active { display: block; }
+
+  /* ======= PAGE 1 : HERO ======= */
+  #page-home {
+    display: none;
+    background: radial-gradient(ellipse at 50% 0%, #1a3a6e 0%, #0a1628 60%);
+    text-align: center;
+  }
+  #page-home.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  .hero-mountain {
+    width: 100%; position: absolute; bottom: 0; left: 0;
+    height: 40vh; overflow: hidden;
+  }
+  .mountain-svg { width: 100%; height: 100%; }
+
+  .hero-content { position: relative; z-index: 2; padding: 40px 20px; }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--orange);
+    color: white; font-weight: 900;
+    padding: 6px 20px; border-radius: 30px;
+    font-size: 0.9em; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: bounce 1.5s infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  .hero-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(4em, 12vw, 9em);
+    line-height: 0.95;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--orange) 40%, var(--pink) 80%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    animation: titlePop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  @keyframes titlePop { from{opacity:0;transform:scale(0.5) rotate(-5deg)} to{opacity:1;transform:scale(1) rotate(0)} }
+
+  .hero-name {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(3em, 10vw, 7em);
+    color: var(--ice);
+    display: block;
+    text-shadow: 0 0 40px rgba(91,200,245,0.6);
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+  @keyframes glowPulse { 0%,100%{text-shadow:0 0 40px rgba(91,200,245,0.4)} 50%{text-shadow:0 0 80px rgba(91,200,245,0.9), 0 0 120px rgba(91,200,245,0.4)} }
+
+  .hero-sub {
+    font-size: 1.2em; color: rgba(255,255,255,0.7);
+    margin: 16px 0 10px;
+    font-weight: 600; letter-spacing: 1px;
+  }
+  .hero-club {
+    font-family: 'Bangers', cursive;
+    font-size: 2em; letter-spacing: 4px;
+    color: var(--gold);
+  }
+
+  .emoji-burst {
+    font-size: 2.5em;
+    display: flex; gap: 16px; justify-content: center;
+    margin: 20px 0;
+    animation: emojiFade 1s 0.5s both;
+  }
+  @keyframes emojiFade { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  .emoji-burst span {
+    display: inline-block;
+    animation: wobble 2s ease-in-out infinite;
+  }
+  .emoji-burst span:nth-child(2) { animation-delay: 0.2s; }
+  .emoji-burst span:nth-child(3) { animation-delay: 0.4s; }
+  .emoji-burst span:nth-child(4) { animation-delay: 0.6s; }
+  .emoji-burst span:nth-child(5) { animation-delay: 0.8s; }
+  @keyframes wobble { 0%,100%{transform:rotate(-5deg) scale(1)} 50%{transform:rotate(5deg) scale(1.15)} }
+
+  .cta-btn {
+    display: inline-block; margin-top: 24px;
+    background: linear-gradient(135deg, var(--orange), var(--pink));
+    color: white; font-weight: 900; font-size: 1.1em;
+    padding: 14px 40px; border-radius: 50px;
+    border: none; cursor: pointer;
+    box-shadow: 0 8px 30px rgba(255,107,53,0.4);
+    transition: all 0.2s; letter-spacing: 1px;
+    font-family: 'Nunito', sans-serif;
+  }
+  .cta-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 40px rgba(255,107,53,0.6); }
+
+  /* ======= PAGE 2 : COMPTINES ======= */
+  #page-photos {
+    background: linear-gradient(160deg, #1a0a00 0%, #0d1f0d 60%, #0a1628 100%);
+    padding-top: 90px; padding-bottom: 60px;
+  }
+
+  .section-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(2.5em, 7vw, 5em);
+    text-align: center; letter-spacing: 3px;
+    margin-bottom: 10px;
+  }
+  .section-title .accent { color: var(--gold); }
+  .section-subtitle { text-align: center; color: rgba(255,255,255,0.6); margin-bottom: 40px; font-size: 1em; }
+
+  /* ======= COMPTINES ======= */
+  .comptines-wrap {
+    max-width: 860px; margin: 0 auto; padding: 0 24px;
+  }
+  .comptine-tabs {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    margin-bottom: 32px;
+  }
+  .tab-btn {
+    background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.7); padding: 8px 20px; border-radius: 30px;
+    cursor: pointer; font-family: 'Nunito', sans-serif; font-weight: 700;
+    font-size: 0.88em; transition: all 0.2s; white-space: nowrap;
+  }
+  .tab-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .tab-btn.active { background: var(--gold); border-color: var(--gold); color: #1a0a00; }
+
+  .comptine-card {
+    display: none;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px; padding: 36px 40px;
+    position: relative; overflow: hidden;
+  }
+  .comptine-card.active { display: block; animation: fadeSlide 0.4s ease both; }
+  @keyframes fadeSlide { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+  .comptine-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  }
+  .comptine-card:nth-child(1)::before { background: linear-gradient(90deg, var(--gold), var(--orange)); }
+  .comptine-card:nth-child(2)::before { background: linear-gradient(90deg, var(--ice), var(--green)); }
+  .comptine-card:nth-child(3)::before { background: linear-gradient(90deg, var(--pink), var(--orange)); }
+  .comptine-card:nth-child(4)::before { background: linear-gradient(90deg, var(--green), var(--ice)); }
+  .comptine-card:nth-child(5)::before { background: linear-gradient(90deg, var(--orange), var(--gold)); }
+
+  .comptine-header {
+    display: flex; align-items: flex-start; gap: 20px; margin-bottom: 28px;
+  }
+  .comptine-emoji { font-size: 3.2em; line-height: 1; flex-shrink: 0; }
+  .comptine-title { font-family:'Bangers',cursive; font-size:2em; letter-spacing:3px; color:var(--gold); line-height:1; }
+  .comptine-subtitle { font-size:0.82em; opacity:0.5; margin-top:6px; letter-spacing:1px; text-transform: uppercase; }
+
+  .comptine-body {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+  }
+  @media(max-width:600px){ .comptine-body { grid-template-columns: 1fr; } }
+
+  .couplet { }
+  .couplet-label {
+    font-size: 0.72em; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--ice); font-weight: 900; margin-bottom: 10px; opacity: 0.7;
+  }
+  .couplet p {
+    font-size: 1em; line-height: 2; color: rgba(255,255,255,0.88);
+    border-left: 3px solid rgba(255,255,255,0.12);
+    padding-left: 16px;
+  }
+  .couplet p em { color: var(--gold); font-style: normal; font-weight: 900; }
+  .couplet p s { color: rgba(255,80,80,0.8); text-decoration-color: rgba(255,80,80,0.8); }
+
+  .refrain-box {
+    grid-column: 1 / -1;
+    background: rgba(255,215,0,0.07);
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 14px; padding: 20px 24px;
+    margin-top: 8px;
+  }
+  .refrain-box .couplet-label { color: var(--gold); }
+  .refrain-box p { border-left-color: var(--gold); color: rgba(255,255,255,0.95); font-weight: 700; }
+
+  .cast-strip {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .cast-badge {
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 14px; border-radius: 20px; font-size: 0.78em; font-weight: 700;
+  }
+  .cast-badge.ally { background: rgba(0,230,118,0.12); border: 1px solid rgba(0,230,118,0.25); color: #00e676; }
+  .cast-badge.enemy { background: rgba(255,107,53,0.12); border: 1px solid rgba(255,107,53,0.25); color: #ff6b35; }
+  .cast-badge.neutral { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.5); }
+
+  /* PAGE 4 MUSIC supprimée → réutilise slot */
+
+  /* ======= PAGE 3 : MESSAGES ======= */
+  #page-messages {
+    background: linear-gradient(160deg, #0a1f0a 0%, #0a1628 100%);
+    padding-top: 90px; padding-bottom: 60px;
+  }
+
+  .messages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1000px; margin: 0 auto; padding: 0 24px;
+  }
+
+  .message-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 28px;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s;
+    backdrop-filter: blur(6px);
+  }
+  .message-card:hover { transform: translateY(-4px); }
+  .message-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  }
+  .message-card:nth-child(1)::before { background: linear-gradient(90deg, var(--ice), var(--blue)); }
+  .message-card:nth-child(2)::before { background: linear-gradient(90deg, var(--orange), var(--gold)); }
+  .message-card:nth-child(3)::before { background: linear-gradient(90deg, var(--pink), var(--orange)); }
+  .message-card:nth-child(4)::before { background: linear-gradient(90deg, var(--green), var(--ice)); }
+  .message-card:nth-child(5)::before { background: linear-gradient(90deg, var(--gold), var(--pink)); }
+
+  .card-author {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+  }
+  .card-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--ice), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4em;
+  }
+  .card-name { font-weight: 900; font-size: 1em; }
+  .card-role { font-size: 0.78em; opacity: 0.5; margin-top: 2px; }
+
+  .card-message {
+    font-size: 0.95em; line-height: 1.65;
+    color: rgba(255,255,255,0.85);
+    font-style: italic;
+  }
+  .card-message::before { content: '\201C'; font-size: 1.5em; color: var(--ice); line-height: 0; vertical-align: -0.3em; margin-right: 4px; }
+  .card-message::after { content: '\201D'; font-size: 1.5em; color: var(--ice); line-height: 0; vertical-align: -0.3em; margin-left: 4px; }
+
+  .add-message-btn {
+    display: block; margin: 40px auto 0;
+    background: linear-gradient(135deg, var(--green), var(--ice));
+    color: var(--sky); font-weight: 900;
+    padding: 14px 36px; border-radius: 50px;
+    border: none; cursor: pointer; font-size: 1em;
+    font-family: 'Nunito', sans-serif;
+    box-shadow: 0 8px 30px rgba(0,230,118,0.3);
+    transition: all 0.2s;
+  }
+  .add-message-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,230,118,0.5); }
+
+  /* Modal */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #111e35;
+    border: 1px solid var(--ice);
+    border-radius: 24px; padding: 36px;
+    width: min(500px, 90vw);
+    animation: modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes modalIn { from{opacity:0;transform:scale(0.8)} to{opacity:1;transform:scale(1)} }
+  .modal h3 { font-family:'Bangers',cursive; font-size:2em; letter-spacing:2px; margin-bottom:20px; color:var(--gold); }
+  .modal input, .modal textarea {
+    width: 100%; background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px; padding: 12px 16px;
+    color: white; font-family:'Nunito',sans-serif; font-size:0.95em;
+    margin-bottom: 14px; outline: none; resize: none;
+    transition: border 0.2s;
+  }
+  .modal input:focus, .modal textarea:focus { border-color: var(--ice); }
+  .modal textarea { min-height: 100px; }
+  .modal-actions { display:flex; gap:12px; justify-content:flex-end; margin-top:8px; }
+  .btn-cancel {
+    background:none; border:1px solid rgba(255,255,255,0.2);
+    color:white; padding:10px 24px; border-radius:30px;
+    cursor:pointer; font-family:'Nunito',sans-serif; font-weight:700;
+  }
+  .btn-submit {
+    background: linear-gradient(135deg,var(--orange),var(--pink));
+    border:none; color:white; padding:10px 24px; border-radius:30px;
+    cursor:pointer; font-family:'Nunito',sans-serif; font-weight:700; font-size:1em;
+  }
+
+  /* ======= PAGE 4 : supprimée – slot réutilisé ======= */
+
+  /* ======= PAGE 5 : GAME ======= */
+  #page-game {
+    background: linear-gradient(160deg, #0a1f0a 0%, #0d1628 50%, #1a0a00 100%);
+    padding-top: 90px; padding-bottom: 60px;
+    text-align: center;
+  }
+  #game-canvas-wrap {
+    position: relative; margin: 0 auto;
+    width: min(700px, 98vw);
+    border: 3px solid rgba(91,200,245,0.3);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #0d1f0d;
+    box-shadow: 0 0 60px rgba(0,200,80,0.1);
+  }
+  #gameCanvas { display: block; width: 100%; height: auto; }
+
+  #game-ui {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: min(700px,98vw); margin: 12px auto 0;
+    padding: 0 4px;
+  }
+  .game-stat { font-family:'Bangers',cursive; font-size:1.3em; letter-spacing:2px; color:var(--gold); }
+  #game-msg {
+    font-family:'Bangers',cursive; font-size:1.5em; letter-spacing:2px;
+    color:var(--green); text-align:center; min-height:2em;
+    margin: 8px auto 0; max-width: min(700px,98vw);
+  }
+  #start-btn {
+    display: block; margin: 18px auto 0;
+    background: linear-gradient(135deg, #00e676, #1e3a6e);
+    color: white; font-weight:900; font-size:1.1em;
+    padding:12px 40px; border-radius:50px; border:none;
+    cursor:pointer; font-family:'Nunito',sans-serif;
+    box-shadow: 0 8px 30px rgba(0,230,118,0.35);
+    transition: all 0.2s;
+  }
+  #start-btn:hover { transform:translateY(-3px); }
+  .game-legend {
+    max-width: min(700px,98vw); margin: 18px auto 0;
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  }
+  .legend-item {
+    display:flex; align-items:center; gap:6px;
+    background:rgba(255,255,255,0.05); border-radius:20px;
+    padding:5px 14px; font-size:0.82em; font-weight:700;
+  }
+  .game-controls-hint {
+    font-size:0.78em; color:rgba(255,255,255,0.35);
+    margin-top:14px; text-align:center;
+  }
+  /* ======= FOOTER ======= */
+  footer {
+    text-align:center; padding:30px 20px;
+    background:rgba(0,0,0,0.3);
+    font-size:0.82em; color:rgba(255,255,255,0.3);
+    letter-spacing:1px; position:relative; z-index:1;
+  }
+  footer strong { color:var(--ice); }
+
+  /* ======= CONFETTI ======= */
+  .confetti-piece {
+    position:fixed; pointer-events:none; z-index:300;
+    animation: confettiFall 3s ease-in forwards;
+    border-radius: 2px;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity:1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SNOWFLAKES -->
+<div class="snowflakes" id="snowflakes"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🎿 SKIQUEFUE</div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showPage('home')">🏠 Accueil</button>
+    <button class="nav-btn" onclick="showPage('photos')">📜 Comptines</button>
+    <button class="nav-btn" onclick="showPage('messages')">💬 Messages</button>
+    <button class="nav-btn" onclick="showPage('game')">🎮 Le Jeu</button>
+  </div>
+</nav>
+
+<!-- ======================== PAGE 1 : HOME ======================== -->
+<div id="page-home" class="page active">
+  <div class="hero-content">
+    <div class="hero-tag">🎂 Joyeux Anniversaire</div>
+    <h1 class="hero-title">BON<br>ANNIV</h1>
+    <span class="hero-name">Dano !</span>
+    <p class="hero-sub">De la part de toute la liste</p>
+    <div class="hero-club">SKIQUEFUE 🎿🔥</div>
+    <div class="emoji-burst">
+      <span>🎿</span><span>🏔️</span><span>🎂</span><span>✈️</span><span>🎉</span>
+    </div>
+    <p style="color:rgba(255,255,255,0.6); max-width:500px; margin:0 auto 10px; line-height:1.6; font-size:0.95em;">
+      T'es loin mais on pense à toi ! On a préparé ce petit site rien que pour toi, avec des photos, des messages et même de la musique 🎶
+    </p>
+    <button class="cta-btn" onclick="showPage('photos')">Voir le cadeau 🎁</button>
+    <button class="cta-btn" style="background:linear-gradient(135deg, #1e3a6e, #5bc8f5); margin-left:12px;" onclick="launchConfetti()">Lancer les confettis 🎊</button>
+  </div>
+
+  <!-- Mountain SVG -->
+  <div class="hero-mountain">
+    <svg class="mountain-svg" viewBox="0 0 1440 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="0,300 200,80 400,200 600,40 800,160 1000,20 1200,140 1440,60 1440,300" fill="#0d2044" opacity="0.8"/>
+      <polygon points="0,300 250,120 500,220 700,60 900,180 1100,50 1300,160 1440,80 1440,300" fill="#0a1628" opacity="0.9"/>
+      <!-- Snow caps -->
+      <polygon points="600,40 560,130 640,130" fill="white" opacity="0.5"/>
+      <polygon points="1000,20 955,100 1045,100" fill="white" opacity="0.5"/>
+      <polygon points="200,80 170,150 230,150" fill="white" opacity="0.4"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ======================== PAGE 2 : COMPTINES ======================== -->
+<div id="page-photos" class="page">
+  <h2 class="section-title">Les <span class="accent">Comptines</span> 📜</h2>
+  <p class="section-subtitle">L'épopée légendaire de la Vache & du Cerf — chantée par le SKIQUEFUE</p>
+
+  <div class="comptines-wrap">
+    <div class="comptine-tabs">
+      <button class="tab-btn active" onclick="showComptine(0)">I. La Genèse</button>
+      <button class="tab-btn" onclick="showComptine(1)">II. L'Embuscade</button>
+      <button class="tab-btn" onclick="showComptine(2)">III. Le Serpent Trahi</button>
+      <button class="tab-btn" onclick="showComptine(3)">IV. La Revanche</button>
+      <button class="tab-btn" onclick="showComptine(4)">V. L'Hymne Final</button>
+    </div>
+
+    <!-- COMPTINE 1 -->
+    <div class="comptine-card active">
+      <div class="comptine-header">
+        <div class="comptine-emoji">🐄🦌</div>
+        <div>
+          <div class="comptine-title">La Genèse du Pacte</div>
+          <div class="comptine-subtitle">Comptine I — Épopée du SKIQUEFUE</div>
+        </div>
+      </div>
+      <div class="comptine-body">
+        <div class="couplet">
+          <div class="couplet-label">Couplet 1</div>
+          <p>
+            La <em>Vache</em> broutait tranquille sous la neige,<br>
+            Le <em>Cerf</em> bondissait sur les pentes qui piègent,<br>
+            Quand soudain dans l'ombre un <s>Léopard</s> ricana,<br>
+            Et un <s>Écureuil</s> fourbe derrière lui pointa.
+          </p>
+        </div>
+        <div class="couplet">
+          <div class="couplet-label">Couplet 2</div>
+          <p>
+            Le <em>Cerf</em> dit à la <em>Vache</em> : "T'as vu ce traitre-là ?<br>
+            Ce <s>Léopard</s> à taches qui nous tournait dans l'dos !<br>
+            Et l'<s>Écureuil</s> complice avec ses petits bras,<br>
+            Ils veulent notre montagne, nos sapins, nos coteaux !"
+          </p>
+        </div>
+        <div class="refrain-box">
+          <div class="couplet-label">🎵 Refrain</div>
+          <p>
+            <em>Vache</em> et <em>Cerf</em>, unis pour toujours,<br>
+            Contre <s>Léopard</s>, <s>Écureuil</s> et leurs sales tours !<br>
+            Le <s>Serpent</s> est mort, il l'a bien mérité,<br>
+            Mais nous, on skiera jusqu'à l'éternité ! 🎿
+          </p>
+        </div>
+      </div>
+      <div class="cast-strip">
+        <span class="cast-badge ally">🐄 Vache — héros</span>
+        <span class="cast-badge ally">🦌 Cerf — héros</span>
+        <span class="cast-badge enemy">🐆 Léopard — vilain</span>
+        <span class="cast-badge enemy">🐿️ Écureuil — traître</span>
+        <span class="cast-badge neutral">🐍 Serpent — RIP</span>
+      </div>
+    </div>
+
+    <!-- COMPTINE 2 -->
+    <div class="comptine-card">
+      <div class="comptine-header">
+        <div class="comptine-emoji">🐆🐿️</div>
+        <div>
+          <div class="comptine-title">L'Embuscade au Col</div>
+          <div class="comptine-subtitle">Comptine II — Épopée du SKIQUEFUE</div>
+        </div>
+      </div>
+      <div class="comptine-body">
+        <div class="couplet">
+          <div class="couplet-label">Couplet 1</div>
+          <p>
+            Au col de la montagne dans le froid de minuit,<br>
+            L'<s>Écureuil</s> planquait ses noisettes et un fusil,<br>
+            Le <s>Léopard</s> se camouflait dans la poudreuse blanche,<br>
+            Persuadé que la <em>Vache</em> et le <em>Cerf</em> allaient flancher.
+          </p>
+        </div>
+        <div class="couplet">
+          <div class="couplet-label">Couplet 2</div>
+          <p>
+            Mais la <em>Vache</em> avait senti le complot de loin,<br>
+            Elle meugla si fort que les loups prirent soin,<br>
+            Le <em>Cerf</em> lança ses bois comme un boomerang de glace,<br>
+            L'<s>Écureuil</s> tomba de l'arbre, quelle disgrâce !
+          </p>
+        </div>
+        <div class="refrain-box">
+          <div class="couplet-label">🎵 Refrain</div>
+          <p>
+            <em>Vache</em> et <em>Cerf</em>, unis pour toujours,<br>
+            Contre <s>Léopard</s>, <s>Écureuil</s> et leurs sales tours !<br>
+            Le <s>Serpent</s> est mort, il l'a bien mérité,<br>
+            Mais nous, on skiera jusqu'à l'éternité ! 🎿
+          </p>
+        </div>
+      </div>
+      <div class="cast-strip">
+        <span class="cast-badge ally">🐄 Vache — stratège</span>
+        <span class="cast-badge ally">🦌 Cerf — combattant</span>
+        <span class="cast-badge enemy">🐆 Léopard — embusqué</span>
+        <span class="cast-badge enemy">🐿️ Écureuil — espion raté</span>
+      </div>
+    </div>
+
+    <!-- COMPTINE 3 -->
+    <div class="comptine-card">
+      <div class="comptine-header">
+        <div class="comptine-emoji">🐍💀</div>
+        <div>
+          <div class="comptine-title">Le Serpent Qui Fut Trahi</div>
+          <div class="comptine-subtitle">Comptine III — La Ballade du RIP</div>
+        </div>
+      </div>
+      <div class="comptine-body">
+        <div class="couplet">
+          <div class="couplet-label">Couplet 1</div>
+          <p>
+            Il était une fois un <s>Serpent</s> dans la plaine,<br>
+            Qui croyait être malin, mais son cerveau de laine,<br>
+            L'avait convaincu qu'avec le <s>Léopard</s> il gagnerait,<br>
+            Mais l'<s>Écureuil</s> l'a balancé, et voilà où il en est.
+          </p>
+        </div>
+        <div class="couplet">
+          <div class="couplet-label">Couplet 2</div>
+          <p>
+            La <em>Vache</em> l'a regardé tomber sans verser une larme,<br>
+            Le <em>Cerf</em> a juste dit "Karma" avec un sourire charmant,<br>
+            Le <s>Serpent</s> maintenant sert de ligne de démarcation,<br>
+            Il est mort mais utile — c'est sa seule consolation.
+          </p>
+        </div>
+        <div class="refrain-box">
+          <div class="couplet-label">🎵 Épitaphe chantée</div>
+          <p>
+            Ci-gît le <s>Serpent</s>, ni ami ni ennemi,<br>
+            Il a choisi le mauvais camp, c'est ainsi la vie,<br>
+            La <em>Vache</em> et le <em>Cerf</em> passent sur lui chaque matin,<br>
+            Et lui murmurent doucement : "T'aurais dû rester malin." 🐍
+          </p>
+        </div>
+      </div>
+      <div class="cast-strip">
+        <span class="cast-badge neutral">🐍 Serpent — trahi par ses alliés</span>
+        <span class="cast-badge ally">🐄 Vache — sans pitié</span>
+        <span class="cast-badge ally">🦌 Cerf — philosophe</span>
+      </div>
+    </div>
+
+    <!-- COMPTINE 4 -->
+    <div class="comptine-card">
+      <div class="comptine-header">
+        <div class="comptine-emoji">⚔️🏔️</div>
+        <div>
+          <div class="comptine-title">La Revanche sur les Pistes</div>
+          <div class="comptine-subtitle">Comptine IV — La Bataille Finale</div>
+        </div>
+      </div>
+      <div class="comptine-body">
+        <div class="couplet">
+          <div class="couplet-label">Couplet 1</div>
+          <p>
+            Le <s>Léopard</s> avait volé les skis de la <em>Vache</em>,<br>
+            L'<s>Écureuil</s> avait mangé les noix que le <em>Cerf</em> cache,<br>
+            C'en était trop ! La <em>Vache</em> enfila ses crampons,<br>
+            Le <em>Cerf</em> cira ses bois avec du wax bien bon.
+          </p>
+        </div>
+        <div class="couplet">
+          <div class="couplet-label">Couplet 2</div>
+          <p>
+            La descente commença à soixante à l'heure,<br>
+            Le <s>Léopard</s> tentait de fuir mais la peur,<br>
+            Paralysait ses pattes tachetées et molles,<br>
+            L'<s>Écureuil</s> planait déjà sans parachute — quelle drôle !
+          </p>
+        </div>
+        <div class="refrain-box">
+          <div class="couplet-label">🎵 Refrain de victoire</div>
+          <p>
+            <em>Vache</em> et <em>Cerf</em> dévalent la pente ensemble,<br>
+            La montagne tremble, les ennemis tremblent,<br>
+            Le SKIQUEFUE chante depuis les sommets glacés :<br>
+            "Joyeux anniversaire <em>Dano</em>, t'es le meilleur skieur !" 🎿🎂
+          </p>
+        </div>
+      </div>
+      <div class="cast-strip">
+        <span class="cast-badge ally">🐄 Vache — vitesse maximale</span>
+        <span class="cast-badge ally">🦌 Cerf — wax parfait</span>
+        <span class="cast-badge enemy">🐆 Léopard — vaincu</span>
+        <span class="cast-badge enemy">🐿️ Écureuil — en chute libre</span>
+      </div>
+    </div>
+
+    <!-- COMPTINE 5 -->
+    <div class="comptine-card">
+      <div class="comptine-header">
+        <div class="comptine-emoji">🎂🎿</div>
+        <div>
+          <div class="comptine-title">L'Hymne du SKIQUEFUE</div>
+          <div class="comptine-subtitle">Comptine V — Pour Dano, où qu'il soit</div>
+        </div>
+      </div>
+      <div class="comptine-body">
+        <div class="couplet">
+          <div class="couplet-label">Couplet 1</div>
+          <p>
+            T'es loin de nous <em>Dano</em>, quelque part à l'étranger,<br>
+            Mais la <em>Vache</em> et le <em>Cerf</em> ont fait le voyage,<br>
+            Pour te dire en chansons ce qu'on n'ose pas écrire :<br>
+            Que tu nous manques, mec, et qu'on veut te voir rire.
+          </p>
+        </div>
+        <div class="couplet">
+          <div class="couplet-label">Couplet 2</div>
+          <p>
+            Le <s>Léopard</s> est battu, l'<s>Écureuil</s> a fui,<br>
+            Le <s>Serpent</s> est paisible dans son grand sommeil,<br>
+            La piste t'attend avec sa neige fraîche et lisse,<br>
+            Reviens vite, on garde ta place au paradis.
+          </p>
+        </div>
+        <div class="refrain-box">
+          <div class="couplet-label">🎵 Grand Final</div>
+          <p>
+            <em>Joyeux anniversaire Dano</em>, roi des cimes,<br>
+            Le SKIQUEFUE t'envoie son amour en rimes !<br>
+            La <em>Vache</em>, le <em>Cerf</em>, et toute la bande dit :<br>
+            "T'es le meilleur — bonne anniv', on t'aime à l'infini !" 🎉🐄🦌❤️
+          </p>
+        </div>
+      </div>
+      <div class="cast-strip">
+        <span class="cast-badge ally">🐄 Vache — nostalgique</span>
+        <span class="cast-badge ally">🦌 Cerf — poète</span>
+        <span class="cast-badge neutral">🎂 Dano — le vrai héros</span>
+        <span class="cast-badge neutral">🎿 SKIQUEFUE — présents</span>
+      </div>
+    </div>
+
+  </div><!-- /.comptines-wrap -->
+</div>
+
+<!-- ======================== PAGE 3 : MESSAGES ======================== -->
+<div id="page-messages" class="page">
+  <h2 class="section-title">Les <span class="accent">Messages</span> 💬</h2>
+  <p class="section-subtitle">Ce que le SKIQUEFUE a à te dire, Dano 🧡</p>
+
+  <div class="messages-grid" id="messagesGrid">
+    <!-- Cartes par défaut – à personnaliser -->
+    <div class="message-card">
+      <div class="card-author">
+        <div class="card-avatar">😎</div>
+        <div>
+          <div class="card-name">Tottol</div>
+          <div class="card-role">CHEF RS SKIQUEFUE</div>
+        </div>
+      </div>
+      <p class="card-message">Un très bel anniversaire mon Dano ! Même si l'océan (ou quelques frontières) nous sépare, sache que je pense fort à toi aujourd'hui. La solitude, ça fait partie du voyage, c'est là qu'on apprend le plus sur soi, mais n'oublie jamais que tu as une base solide ici qui t'attend. On est à un message ou un appel près si besoin. Profite bien de ta journée, crée-toi des souvenirs mémorables, et souffle tes bougies avec le sourire !</p>
+    </div>
+    <div class="message-card">
+      <div class="card-author">
+        <div class="card-avatar">🤘</div>
+        <div>
+          <div class="card-name">Louis</div>
+          <div class="card-role">Pres SKIQUEFUE</div>
+        </div>
+      </div>
+      <p class="card-message">Dano, t'es loin mais on pense à toi aussi fort que le léopard crie quand il perd. C'est-à-dire très fort et avec beaucoup de larmes. Bon anniv ! </p>
+    </div>
+    <div class="message-card">
+      <div class="card-author">
+        <div class="card-avatar">🏔️</div>
+        <div>
+          <div class="card-name">Gabriel</div>
+          <div class="card-role">RS SKIQUEFUE</div>
+        </div>
+      </div>
+      <p class="card-message">Joyeux anniversaire Dano ! Je sais que c'est un peu bizarre de fêter ça loin de nous et que le moral fait parfois les montagnes russes là-bas. Mais n'oublie pas pourquoi tu es parti : tu es en train de vivre un truc unique que peu de gens osent faire. On est tous super fiers de toi ici. Prends cette journée pour te faire plaisir, mange un truc que tu adores, et dis-toi qu'on fête ça doublement dès que tu rentres. Tu nous manques !</p>
+    </div>
+    <div class="message-card">
+      <div class="card-author">
+        <div class="card-avatar">😎</div>
+        <div>
+          <div class="card-name">Anna</div>
+          <div class="card-role">La meuf aux entrées des batiments SKIQUEFUE</div>
+        </div>
+      </div>
+      <p class="card-message">Hé Dano, bon anniversaire ! La maison est un peu trop calme sans toi, surtout pour les jours de fête comme celui-ci. Ça me fait bizarre de ne pas trinquer avec toi en vrai, mais je le fais par la pensée. Profite de chaque seconde de ton échange, même les moments plus calmes. C’est une chance immense et tu vas revenir avec des histoires incroyables à nous raconter. On t'aime fort !</p>
+    </div>
+    <div class="message-card">
+      <div class="card-author">
+        <div class="card-avatar">🤘</div>
+        <div>
+          <div class="card-name">Luna</div>
+          <div class="card-role">Elle trouve les activité SKIQUEFUE</div>
+        </div>
+      </div>
+      <p class="card-message">Joyeux anniversaire l'aventurier ! Je parie que tu ne pensais pas fêter tes [Âge] ans à l'autre bout du monde. Ne laisse pas le sentiment de solitude gâcher ta fête : regarde tout ce que tu as déjà accompli là-bas ! Tu es plus fort que tu ne le penses. Sors, marche dans les rues de ta nouvelle ville, offre-toi un cadeau et imprègne-toi de l'ambiance. On est avec toi par le cœur.</p>    </div>
+    <div class="message-card">
+      <div class="card-author">
+        <div class="card-avatar">🏔️</div>
+        <div>
+          <div class="card-name">Willy</div>
+          <div class="card-role">Quota SKIQUEFUE</div>
+        </div>
+      </div>
+      <p class="card-message">Bon anniv Dano ! Je sais que c'est dur d'être loin des potes et de la famille pour ce genre d'occasions. Dis-toi que c'est le dernier anniversaire que tu passes loin de nous pour un moment, et qu'on va se rattraper dès ton retour avec une fête digne de ce nom. En attendant, profite de cette expérience enrichissante. On compte les jours, mais en attendant, vis ton truc à fond !</p>    </div>
+  </div>
+
+  <button class="add-message-btn" onclick="openModal()">➕ Ajouter un message</button>
+</div>
+
+<!-- ======================== PAGE 5 : GAME ======================== -->
+<div id="page-game" class="page">
+  <h2 class="section-title">La <span class="accent">Bataille</span> 🐄🦌</h2>
+  <p class="section-subtitle">La vache & le cerf VS le léopard & l'écureuil — le serpent arbitre (RIP)</p>
+
+  <div id="game-canvas-wrap">
+    <canvas id="gameCanvas" width="700" height="420"></canvas>
+  </div>
+
+  <div id="game-ui">
+    <div class="game-stat">❤️ <span id="hp-cow">100</span> Vache</div>
+    <div class="game-stat">❤️ <span id="hp-deer">100</span> Cerf</div>
+    <div style="width:30px"></div>
+    <div class="game-stat">Léopard <span id="hp-leopard">200</span> 🐆</div>
+    <div class="game-stat">Écureuil <span id="hp-squirrel">80</span> 🐿️</div>
+  </div>
+
+  <div id="game-msg">Appuie sur Démarrer !</div>
+  <button id="start-btn" onclick="startGame()">⚔️ Démarrer la bataille !</button>
+
+  <div class="game-legend">
+    <div class="legend-item">🐄 Vache — ton équipe</div>
+    <div class="legend-item">🦌 Cerf — ton équipe</div>
+    <div class="legend-item">🐆 Léopard — ennemi</div>
+    <div class="legend-item">🐿️ Écureuil — ennemi</div>
+    <div class="legend-item">🐍 Serpent — mort mais arbitre</div>
+  </div>
+  <p class="game-controls-hint">← → pour bouger la vache · Espace pour attaquer · Mobile : boutons apparaissent en jeu</p>
+</div>
+
+<!-- ======================== MODAL ======================== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3>💬 Ajouter un message</h3>
+    <input type="text" id="inputName" placeholder="Ton prénom" maxlength="30">
+    <textarea id="inputMsg" placeholder="Ton message pour Dano... 🎂" maxlength="280"></textarea>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+      <button class="btn-submit" onclick="submitMessage()">Envoyer 🚀</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Fait avec ❤️ par le <strong>SKIQUEFUE</strong> pour <strong>Dano</strong> 🎿🎂✈️
+</footer>
+
+<script>
+// ======= NAVIGATION =======
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  const map = ['home','photos','messages','game'];
+  btns[map.indexOf(id)]?.classList.add('active');
+}
+
+// ======= SNOWFLAKES =======
+(function() {
+  const container = document.getElementById('snowflakes');
+  const flakes = ['❄','❅','❆','*','·'];
+  for(let i=0;i<35;i++){
+    const el = document.createElement('div');
+    el.className='snowflake';
+    el.textContent = flakes[Math.floor(Math.random()*flakes.length)];
+    el.style.left = Math.random()*100+'%';
+    el.style.animationDuration = (5+Math.random()*10)+'s';
+    el.style.animationDelay = (-Math.random()*15)+'s';
+    el.style.fontSize = (0.6+Math.random()*1.2)+'em';
+    el.style.opacity = 0.3+Math.random()*0.5;
+    container.appendChild(el);
+  }
+})();
+
+// ======= COMPTINES =======
+function showComptine(i) {
+  document.querySelectorAll('.comptine-card').forEach((c,j) => c.classList.toggle('active', j===i));
+  document.querySelectorAll('.tab-btn').forEach((b,j) => b.classList.toggle('active', j===i));
+}
+
+// ======= MESSAGES =======
+function openModal() { document.getElementById('modalOverlay').classList.add('open'); }
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+
+const avatars = ['🎿','🏔️','✈️','🎂','🤙','😎','🏆','⛷️','🌟'];
+function submitMessage() {
+  const name = document.getElementById('inputName').value.trim();
+  const msg = document.getElementById('inputMsg').value.trim();
+  if(!name || !msg) { alert('Remplis les deux champs !'); return; }
+  const grid = document.getElementById('messagesGrid');
+  const card = document.createElement('div');
+  card.className = 'message-card';
+  card.style.animation = 'modalIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both';
+  const av = avatars[Math.floor(Math.random()*avatars.length)];
+  card.innerHTML = `
+    <div class="card-author">
+      <div class="card-avatar">${av}</div>
+      <div>
+        <div class="card-name">${escHtml(name)}</div>
+        <div class="card-role">Membre SKIQUEFUE</div>
+      </div>
+    </div>
+    <p class="card-message">${escHtml(msg)}</p>`;
+  grid.appendChild(card);
+  document.getElementById('inputName').value = '';
+  document.getElementById('inputMsg').value = '';
+  closeModal();
+  launchConfetti();
+}
+function escHtml(t){ const d=document.createElement('div');d.textContent=t;return d.innerHTML; }
+
+// ======= CONFETTI =======
+function launchConfetti() {
+  const colors = ['#ffd700','#ff6b35','#5bc8f5','#ff4d9e','#00e676','#ffffff'];
+  for(let i=0;i<80;i++){
+    setTimeout(()=>{
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.left = Math.random()*100+'vw';
+      el.style.top = '-10px';
+      el.style.width = (6+Math.random()*8)+'px';
+      el.style.height = (6+Math.random()*8)+'px';
+      el.style.background = colors[Math.floor(Math.random()*colors.length)];
+      el.style.animationDuration = (2+Math.random()*2)+'s';
+      el.style.animationDelay = (Math.random()*0.5)+'s';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(), 4000);
+    }, i*30);
+  }
+}
+
+// ======= GAME ENGINE =======
+(function(){
+const C = document.getElementById('gameCanvas');
+const ctx = C.getContext('2d');
+const W = 700, H = 420;
+let raf, gameState = 'idle';
+let keys = {};
+let particles = [];
+let floatingTexts = [];
+let shakeTimer = 0;
+
+// --- Sprite emoji renderer ---
+function drawEmoji(em, x, y, size, flipX) {
+  ctx.save();
+  ctx.font = size+'px serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if(flipX){ ctx.scale(-1,1); x = -x; }
+  ctx.fillText(em, x, y);
+  ctx.restore();
+}
+
+// --- Entities ---
+const GROUND = H - 70;
+
+function mkEntity(em, x, hp, speed, isEnemy, attackRange, attackDmg, attackRate) {
+  return { em, x, y: GROUND, hp, maxHp: hp, speed, isEnemy,
+    vx:0, vy:0, onGround:true, attackRange, attackDmg, attackRate,
+    attackCooldown:0, size:44, facingLeft: isEnemy, stunTimer:0,
+    deadAnim:0, dead:false, jumpCount:0 };
+}
+
+let cow, deer, leopard, squirrel, snake;
+
+function initEntities() {
+  cow      = mkEntity('🐄', 80,  100, 3.5, false, 55, 22, 60);
+  deer     = mkEntity('🦌', 180, 100, 2.8, false, 50, 18, 70);
+  leopard  = mkEntity('🐆', 530, 200, 2.2, true,  60, 28, 50);
+  squirrel = mkEntity('🐿️', 620, 80,  4.0, true,  40, 12, 40);
+  snake    = { em:'🐍', x: W/2, y: GROUND+10, dead:true, deadAnim:0 };
+  // Dead snake just lies there
+}
+
+function resetHUD() {
+  document.getElementById('hp-cow').textContent = cow.hp;
+  document.getElementById('hp-deer').textContent = deer.hp;
+  document.getElementById('hp-leopard').textContent = leopard.hp;
+  document.getElementById('hp-squirrel').textContent = squirrel.hp;
+}
+
+// --- Particle system ---
+function spawnParticles(x, y, color, count) {
+  for(let i=0;i<count;i++){
+    particles.push({
+      x, y, vx: (Math.random()-0.5)*6, vy: -(Math.random()*5+1),
+      life:1, color, size: 4+Math.random()*6
+    });
+  }
+}
+function spawnText(x, y, text, color) {
+  floatingTexts.push({ x, y, text, color, life:1, vy:-1.2 });
+}
+
+// --- Physics & AI ---
+function updateEntity(e) {
+  if(e.dead) { e.deadAnim = Math.min(e.deadAnim+0.05, 1); return; }
+  if(e.stunTimer > 0) { e.stunTimer--; return; }
+
+  // Gravity
+  if(!e.onGround) {
+    e.vy += 0.55;
+    e.y += e.vy;
+    if(e.y >= GROUND) { e.y = GROUND; e.vy = 0; e.onGround = true; e.jumpCount = 0; }
+  }
+  e.x += e.vx;
+  e.vx *= 0.85;
+  e.x = Math.max(20, Math.min(W-20, e.x));
+  if(e.attackCooldown > 0) e.attackCooldown--;
+}
+
+function distance(a, b) { return Math.abs(a.x - b.x); }
+
+function tryAttack(attacker, targets) {
+  if(attacker.dead || attacker.attackCooldown > 0) return;
+  for(const t of targets) {
+    if(t.dead) continue;
+    if(distance(attacker, t) < attacker.attackRange) {
+      attacker.attackCooldown = attacker.attackRate;
+      const dmg = attacker.attackDmg + Math.floor(Math.random()*8);
+      t.hp = Math.max(0, t.hp - dmg);
+      t.stunTimer = 12;
+      t.vx = (t.x > attacker.x ? 1 : -1) * 4;
+      spawnParticles(t.x, t.y-20, attacker.isEnemy ? '#ff4444' : '#44ff88', 8);
+      spawnText(t.x, t.y - 50, '-'+dmg, attacker.isEnemy ? '#ff6666' : '#66ff99');
+      shakeTimer = 6;
+      if(t.hp <= 0) { t.dead = true; t.hp = 0; }
+      // update HUD
+      if(t===cow) document.getElementById('hp-cow').textContent = t.hp;
+      if(t===deer) document.getElementById('hp-deer').textContent = t.hp;
+      if(t===leopard) document.getElementById('hp-leopard').textContent = t.hp;
+      if(t===squirrel) document.getElementById('hp-squirrel').textContent = t.hp;
+      return;
+    }
+  }
+}
+
+function aiMove(e, targets) {
+  if(e.dead || e.stunTimer>0) return;
+  const alive = targets.filter(t=>!t.dead);
+  if(!alive.length) return;
+  // Find closest
+  let tgt = alive.reduce((a,b)=> distance(e,a)<distance(e,b)?a:b);
+  const dx = tgt.x - e.x;
+  e.facingLeft = dx < 0;
+  if(Math.abs(dx) > e.attackRange - 5) {
+    e.vx = Math.sign(dx) * e.speed;
+  }
+  // Leopard jumps occasionally
+  if(e === leopard && e.onGround && Math.random()<0.008) {
+    e.vy = -11; e.onGround = false;
+  }
+  // Squirrel bounces a lot
+  if(e === squirrel && e.onGround && Math.random()<0.03) {
+    e.vy = -9; e.onGround = false;
+  }
+}
+
+// --- Player controls ---
+function handlePlayerInput() {
+  if(cow.dead) return;
+  if(keys['ArrowLeft']||keys['a']) { cow.vx = -cow.speed; cow.facingLeft=true; }
+  if(keys['ArrowRight']||keys['d']) { cow.vx = cow.speed; cow.facingLeft=false; }
+  if((keys[' ']||keys['ArrowUp']) && cow.onGround && cow.jumpCount<2) {
+    cow.vy=-11; cow.onGround=false; cow.jumpCount++;
+  }
+  if(keys['f']||keys['z']||keys['Enter']) {
+    tryAttack(cow, [leopard, squirrel]);
+  }
+}
+
+// --- Background ---
+function drawBG() {
+  // Sky gradient
+  const grad = ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,'#0a1020'); grad.addColorStop(1,'#0d2010');
+  ctx.fillStyle=grad; ctx.fillRect(0,0,W,H);
+
+  // Mountains silhouette
+  ctx.fillStyle='#0d1a0d';
+  ctx.beginPath(); ctx.moveTo(0,H);
+  ctx.lineTo(0,220); ctx.lineTo(80,150); ctx.lineTo(160,210);
+  ctx.lineTo(280,100); ctx.lineTo(380,180); ctx.lineTo(500,80);
+  ctx.lineTo(620,160); ctx.lineTo(700,120); ctx.lineTo(700,H); ctx.closePath();
+  ctx.fill();
+
+  // Stars
+  ctx.fillStyle='rgba(255,255,255,0.6)';
+  const starSeeds=[[30,20],[100,40],[200,15],[350,30],[450,10],[550,25],[650,35],[120,60],[400,50]];
+  for(const[sx,sy] of starSeeds){ ctx.beginPath();ctx.arc(sx,sy,1.2,0,Math.PI*2);ctx.fill(); }
+
+  // Ground
+  ctx.fillStyle='#1a3a1a'; ctx.fillRect(0, GROUND+14, W, H);
+  ctx.fillStyle='#2a5a2a'; ctx.fillRect(0, GROUND+10, W, 8);
+  // Grass tufts
+  for(let gx=20;gx<W;gx+=40){
+    ctx.fillStyle='#3a7a3a';
+    ctx.beginPath();
+    ctx.moveTo(gx,GROUND+10); ctx.lineTo(gx-4,GROUND+2); ctx.lineTo(gx,GROUND+6);
+    ctx.lineTo(gx+4,GROUND+2); ctx.lineTo(gx,GROUND+10); ctx.fill();
+  }
+
+  // Arena rope
+  ctx.strokeStyle='rgba(91,200,245,0.15)'; ctx.lineWidth=2; ctx.setLineDash([8,6]);
+  ctx.beginPath(); ctx.moveTo(0,GROUND+10); ctx.lineTo(W,GROUND+10); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Moon
+  ctx.fillStyle='rgba(255,255,200,0.9)';
+  ctx.beginPath(); ctx.arc(650,40,18,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#0a1020';
+  ctx.beginPath(); ctx.arc(658,36,14,0,Math.PI*2); ctx.fill();
+
+  // Title banner
+  ctx.font='bold 15px Bangers, serif';
+  ctx.fillStyle='rgba(255,215,0,0.5)';
+  ctx.textAlign='center';
+  ctx.fillText('⚔️  SKIQUEFUE BATTLE ARENA  ⚔️', W/2, 22);
+}
+
+// --- HP bars ---
+function drawHPBar(e, label, barColor) {
+  if(e.dead) return;
+  const bw=50, bh=5, bx=e.x-25, by=e.y-e.size-14;
+  ctx.fillStyle='rgba(0,0,0,0.5)'; ctx.fillRect(bx,by,bw,bh);
+  const ratio = e.hp/e.maxHp;
+  ctx.fillStyle = ratio>0.5?barColor:'#ff4444';
+  ctx.fillRect(bx,by,bw*ratio,bh);
+  ctx.strokeStyle='rgba(255,255,255,0.2)'; ctx.lineWidth=0.5;
+  ctx.strokeRect(bx,by,bw,bh);
+}
+
+// --- Draw entity ---
+function drawEntity(e) {
+  if(e.dead) {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, 1-e.deadAnim);
+    ctx.translate(e.x, e.y);
+    ctx.rotate(e.deadAnim * Math.PI/2 * (e.isEnemy?-1:1));
+    drawEmoji(e.em, 0, -e.size/2, e.size, e.facingLeft);
+    ctx.restore();
+    return;
+  }
+  // Stun flash
+  if(e.stunTimer>0 && Math.floor(e.stunTimer/3)%2===0) {
+    ctx.save(); ctx.globalAlpha=0.4;
+    drawEmoji(e.em, e.x, e.y-e.size/2, e.size, e.facingLeft);
+    ctx.restore();
+    return;
+  }
+  // Slight bob when moving
+  const bobY = e.onGround ? Math.sin(Date.now()/120)*2 : 0;
+  drawEmoji(e.em, e.x, e.y - e.size/2 + bobY, e.size, e.facingLeft);
+  drawHPBar(e, '', e.isEnemy?'#ff6b35':'#00e676');
+
+  // Attack flash
+  if(e.attackCooldown > e.attackRate-5) {
+    ctx.save(); ctx.globalAlpha=0.3; ctx.fillStyle='yellow';
+    ctx.beginPath(); ctx.arc(e.x, e.y-e.size/2, e.size/1.5, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+}
+
+// --- Draw dead snake (always visible) ---
+function drawSnake() {
+  ctx.save();
+  ctx.font='32px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.globalAlpha=0.7;
+  ctx.translate(snake.x, snake.y);
+  ctx.rotate(Math.PI/6);
+  ctx.fillText('🐍', 0, 0);
+  ctx.restore();
+  // Label
+  ctx.font='bold 10px Nunito,sans-serif'; ctx.fillStyle='rgba(255,100,100,0.7)';
+  ctx.textAlign='center'; ctx.fillText('(RIP arbitre)', snake.x, snake.y+22);
+}
+
+// --- Particles & texts ---
+function updateParticles() {
+  particles = particles.filter(p=>p.life>0);
+  for(const p of particles){
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.3; p.life-=0.04;
+    ctx.globalAlpha=p.life; ctx.fillStyle=p.color;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.size*p.life,0,Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha=1;
+
+  floatingTexts = floatingTexts.filter(t=>t.life>0);
+  for(const t of floatingTexts){
+    t.y+=t.vy; t.life-=0.03;
+    ctx.globalAlpha=t.life;
+    ctx.font='bold 16px Bangers,serif'; ctx.fillStyle=t.color;
+    ctx.textAlign='center'; ctx.fillText(t.text, t.x, t.y);
+  }
+  ctx.globalAlpha=1;
+}
+
+// --- Mobile buttons ---
+let mobileButtons = [
+  {label:'◀', key:'ArrowLeft', x:20, y:H-50, w:50, h:40},
+  {label:'▶', key:'ArrowRight', x:80, y:H-50, w:50, h:40},
+  {label:'↑', key:' ', x:140, y:H-50, w:50, h:40},
+  {label:'⚔', key:'f', x:W-80, y:H-50, w:60, h:40},
+];
+function drawMobileButtons() {
+  for(const b of mobileButtons){
+    ctx.fillStyle='rgba(91,200,245,0.25)'; ctx.strokeStyle='rgba(91,200,245,0.5)';
+    ctx.lineWidth=1.5;
+    roundRect(ctx, b.x, b.y, b.w, b.h, 8); ctx.fill(); ctx.stroke();
+    ctx.font='bold 18px serif'; ctx.fillStyle='white';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(b.label, b.x+b.w/2, b.y+b.h/2);
+  }
+}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
+
+C.addEventListener('touchstart', function(e){
+  e.preventDefault();
+  const rect=C.getBoundingClientRect(), scaleX=W/rect.width, scaleY=H/rect.height;
+  for(const t of e.changedTouches){
+    const tx=(t.clientX-rect.left)*scaleX, ty=(t.clientY-rect.top)*scaleY;
+    for(const b of mobileButtons){ if(tx>=b.x&&tx<=b.x+b.w&&ty>=b.y&&ty<=b.y+b.h){ keys[b.key]=true; } }
+  }
+},{passive:false});
+C.addEventListener('touchend', function(e){
+  for(const b of mobileButtons) keys[b.key]=false;
+},{passive:false});
+
+// --- Win/Lose check ---
+function checkEndCondition() {
+  const herosDead = cow.dead && deer.dead;
+  const enemiesDead = leopard.dead && squirrel.dead;
+  if(herosDead) {
+    gameState = 'over';
+    document.getElementById('game-msg').textContent = '💀 Défaite ! Le serpent aurait été utile...';
+    document.getElementById('start-btn').style.display='block';
+    document.getElementById('start-btn').textContent = '🔄 Rejouer';
+  }
+  if(enemiesDead) {
+    gameState = 'over';
+    document.getElementById('game-msg').textContent = '🏆 VICTOIRE ! La vache & le cerf dominent ! 🐄🦌🎉';
+    document.getElementById('start-btn').style.display='block';
+    document.getElementById('start-btn').textContent = '🔄 Rejouer';
+    launchConfetti();
+  }
+}
+
+// --- Main loop ---
+function loop() {
+  if(gameState!=='playing') return;
+  raf = requestAnimationFrame(loop);
+
+  ctx.save();
+  if(shakeTimer>0){ ctx.translate((Math.random()-0.5)*5,(Math.random()-0.5)*5); shakeTimer--; }
+
+  drawBG();
+  drawSnake();
+
+  // AI
+  aiMove(leopard, [cow, deer]);
+  aiMove(squirrel, [cow, deer]);
+  // Deer AI
+  if(!deer.dead && !deer.stunTimer) {
+    const tgts = [leopard, squirrel].filter(t=>!t.dead);
+    if(tgts.length){
+      const tgt=tgts.reduce((a,b)=>distance(deer,a)<distance(deer,b)?a:b);
+      const dx=tgt.x-deer.x; deer.facingLeft=dx<0;
+      if(Math.abs(dx)>deer.attackRange-5) deer.vx=Math.sign(dx)*deer.speed;
+      if(deer.onGround && Math.random()<0.005){ deer.vy=-10; deer.onGround=false; }
+    }
+    tryAttack(deer, [leopard, squirrel]);
+  }
+
+  handlePlayerInput();
+  tryAttack(cow, [leopard, squirrel]);
+  tryAttack(leopard, [cow, deer]);
+  tryAttack(squirrel, [cow, deer]);
+
+  [cow,deer,leopard,squirrel].forEach(updateEntity);
+
+  updateParticles();
+  [cow,deer,leopard,squirrel].forEach(drawEntity);
+  drawMobileButtons();
+  ctx.restore();
+
+  checkEndCondition();
+}
+
+window.startGame = function() {
+  if(raf) cancelAnimationFrame(raf);
+  particles=[]; floatingTexts=[];
+  initEntities();
+  resetHUD();
+  gameState='playing';
+  document.getElementById('game-msg').textContent = '⚔️ Bataille en cours ! (← → Espace pour la vache, F pour attaquer)';
+  document.getElementById('start-btn').style.display='none';
+  loop();
+};
+
+// Keyboard
+document.addEventListener('keydown', e=>{ keys[e.key]=true; if(e.key===' ') e.preventDefault(); });
+document.addEventListener('keyup', e=>{ keys[e.key]=false; });
+
+// Initial idle screen
+(function drawIdle(){
+  drawBG();
+  drawSnake();
+  // Draw all entities in idle position
+  initEntities();
+  [cow,deer,leopard,squirrel].forEach(e => drawEmoji(e.em, e.x, e.y-e.size/2, e.size, e.facingLeft));
+  ctx.font='bold 22px Bangers,serif'; ctx.fillStyle='rgba(91,200,245,0.9)';
+  ctx.textAlign='center'; ctx.fillText('APPUIE SUR DÉMARRER !', W/2, H/2-10);
+  ctx.font='14px Nunito,sans-serif'; ctx.fillStyle='rgba(255,255,255,0.5)';
+  ctx.fillText('🐄 + 🦌 vs 🐆 + 🐿️', W/2, H/2+18);
+})();
+})();
+// END GAME
+
+// Close modal on overlay click
+document.getElementById('modalOverlay').addEventListener('click', function(e){
+  if(e.target===this) closeModal();
+});
+
+// Launch confetti on load after 1s
+setTimeout(launchConfetti, 1000);
+</script>
+</body>
+</html>
